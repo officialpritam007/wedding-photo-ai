@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aarohi Weddings — Find Your Photos</title>
+<meta name="description" content="Scan the venue QR, upload a selfie, receive every wedding photo featuring you.">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}:root{--ink:#2b1a1e;--maroon:#6d1f2c;--gold:#c9a24b;--ivory:#fbf6ee;--muted:#7a656a}
+body{font-family:Georgia,serif;background:var(--ivory);color:var(--ink)}.sans{font-family:-apple-system,'Segoe UI',sans-serif}
+header{position:sticky;top:0;background:rgba(251,246,238,.94);border-bottom:1px solid #ead9c8;z-index:9}
+.nav{max-width:1180px;margin:auto;padding:15px 20px;display:flex;justify-content:space-between;align-items:center}
+.logo{letter-spacing:.14em;font-weight:700;color:var(--maroon)}.logo span{color:var(--gold)}
+.nav a{margin-left:18px;color:var(--ink);text-decoration:none;font-size:14px}
+.btn{display:inline-block;background:var(--maroon);color:#fff;border:0;padding:13px 26px;border-radius:999px;cursor:pointer;font-family:inherit;font-size:15px;text-decoration:none}
+.btn.gold{background:var(--gold);color:#2b1a1e}.btn.ghost{background:none;color:var(--maroon);border:1.5px solid var(--maroon)}
+.hero{max-width:1180px;margin:auto;padding:54px 20px;display:grid;grid-template-columns:1.15fr .85fr;gap:42px;align-items:center}
+.eyebrow{letter-spacing:.3em;font-size:12px;color:var(--gold);text-transform:uppercase;margin-bottom:14px}
+h1{font-size:clamp(38px,5.4vw,64px);line-height:1.05;font-weight:500}h1 em{color:var(--maroon)}
+.lede{margin:20px 0 26px;font-size:18px;line-height:1.65;color:var(--muted);max-width:520px}
+.stats{display:flex;gap:32px;margin-top:34px}.stats b{font-size:26px;color:var(--maroon);display:block}.stats small{color:var(--muted);text-transform:uppercase;font-size:11px;letter-spacing:.08em}
+.qr{background:#fff;border-radius:28px;padding:30px;text-align:center;box-shadow:0 30px 60px rgba(109,31,44,.16);border:1px solid #f0dfc9}
+.qr p{color:var(--muted);line-height:1.55;font-size:14px}#qrc{margin:18px auto;display:block;border-radius:12px}
+section{max-width:1180px;margin:auto;padding:50px 20px}h2{font-size:clamp(28px,3.6vw,42px);font-weight:500;margin-bottom:10px}
+.sub{color:var(--muted);line-height:1.65;max-width:640px;margin-bottom:30px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}.step{background:#fff;border:1px solid #f0dfc9;border-radius:22px;padding:25px}
+.num{width:42px;height:42px;border-radius:50%;background:var(--maroon);color:#fff;display:grid;place-items:center;margin-bottom:15px}
+.step p{color:var(--muted);font-size:14px;line-height:1.6;margin-top:7px}
+.finder,.booking{display:grid;grid-template-columns:.9fr 1.1fr;gap:24px;align-items:start}.booking{grid-template-columns:1fr 1fr}
+.panel{background:#fff;border:1px solid #f0dfc9;border-radius:26px;padding:29px;box-shadow:0 18px 40px rgba(109,31,44,.08)}
+.drop{border:2px dashed #e8b4b8;border-radius:20px;padding:32px 18px;text-align:center;cursor:pointer;background:#fdf3f0}
+.drop img{width:126px;height:126px;object-fit:cover;border-radius:50%;border:4px solid var(--gold)}
+.face{width:84px;height:84px;margin:0 auto 13px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f3d9c8,#d9a184);display:grid;place-items:center;font-size:32px;color:var(--maroon)}
+.prog{height:10px;background:#f3e2d3;border-radius:99px;overflow:hidden;margin:17px 0 8px;display:none}.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--maroon));transition:.3s}
+.status{font-size:14px;color:var(--muted);min-height:20px;line-height:1.5}
+.chips{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:19px}.chip{padding:9px 17px;border-radius:99px;border:1.5px solid #e3cdb2;background:#fff;cursor:pointer;font-family:inherit}
+.chip.active{background:var(--maroon);color:#fff;border-color:var(--maroon)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.photo{position:relative;border:0;border-radius:18px;overflow:hidden;aspect-ratio:4/5;cursor:pointer;padding:0;text-align:left}
+.scene{position:absolute;inset:0;display:grid;place-items:center;font-size:52px;color:rgba(255,255,255,.92)}
+.meta{position:absolute;left:0;right:0;bottom:0;padding:28px 14px 12px;background:linear-gradient(transparent,rgba(30,8,14,.8));color:#fff}.meta b{display:block}.meta small{opacity:.85}
+.match{position:absolute;top:11px;left:11px;background:var(--gold);padding:5px 11px;border-radius:99px;font-size:12px;font-weight:700}
+label{display:block;font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin:15px 0 7px}
+input,select,textarea{width:100%;padding:13px 15px;border:1.5px solid #e3cdb2;border-radius:13px;font-family:inherit;font-size:15px}
+.err{color:#b3261e;font-size:13px;min-height:17px;margin-top:6px}
+.ok{display:none;background:#eef7ee;border:1px solid #b9dcb9;color:#256b2e;padding:15px;border-radius:14px;margin-top:16px;line-height:1.55}
+.price{background:var(--maroon);color:#fff;border-radius:26px;padding:33px}.price .amt{font-size:44px;color:var(--gold);margin:13px 0}.price li{margin:10px 0 10px 18px;line-height:1.55}
+footer{background:#241016;color:#e9d8c9;text-align:center;padding:42px 20px;line-height:1.8}
+.lb{position:fixed;inset:0;background:rgba(20,5,10,.93);display:none;place-items:center;z-index:50;padding:20px}.lb.open{display:grid}
+.lbc{background:#fff;border-radius:24px;max-width:520px;width:100%;overflow:hidden}.lbs{aspect-ratio:4/3;display:grid;place-items:center;font-size:82px;color:#fff}.lbb{padding:23px}.lbb p{color:var(--muted);line-height:1.6;margin:8px 0 17px}
+@media(max-width:860px){.hero,.finder,.booking{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr 1fr}.nav a{display:none}}
+@media(max-width:520px){.steps{grid-template-columns:1fr}}
+</style><meta property="og:title" content="Aarohi Weddings — Find Your Photos">
+<meta property="og:description" content="Scan the venue QR, upload a selfie, receive every wedding photo featuring you.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Aarohi Weddings — Find Your Photos">
+<meta name="twitter:description" content="Scan the venue QR, upload a selfie, receive every wedding photo featuring you.">
+<meta name="twitter:image" content="og-image.png">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+</head><body>
+<header><div class="nav"><div class="logo">AAROHI <span>WEDDINGS</span></div>
+<nav class="sans"><a href="#how">How it works</a><a href="#finder">Find my photos</a><a href="#book">Book us</a></nav></div></header>
+
+<div class="hero"><div>
+<div class="eyebrow">Priya weds Arjun · Jaipur</div>
+<h1>Every photo of <em>you</em>, found in seconds.</h1>
+<p class="lede sans">No scrolling through ten thousand wedding photos. Scan the venue QR, upload one selfie, and AI face match gathers every frame you appear in, straight to your phone.</p>
+<a class="btn" href="#finder">Find my photos</a> <a class="btn ghost" href="#book">Book your wedding</a>
+<div class="stats sans"><div><b>10,248</b><small>Photos indexed</small></div><div><b>512</b><small>Guests served</small></div><div><b>38 sec</b><small>Average match</small></div></div>
+</div>
+<div class="qr sans"><h3>At the venue</h3><p>Point your camera at the code on your table card.</p>
+<canvas id="qrc" width="210" height="210" aria-label="Venue QR code"></canvas>
+<p style="color:var(--maroon)">Priya &amp; Arjun · 14 December 2026</p><p>aarohi.weddings/priya-arjun</p></div></div>
+
+<section id="how"><div class="eyebrow">The guest flow</div><h2>Four steps, zero searching</h2>
+<p class="sub sans">Every gallery carries the photographer brand and a booking button, so every guest becomes a future client.</p>
+<div class="steps sans">
+<div class="step"><div class="num">1</div><h4>Scan the QR</h4><p>Table cards open the couple gallery instantly. No app install, no sign-up.</p></div>
+<div class="step"><div class="num">2</div><h4>Upload a selfie</h4><p>One clear photo. Used only for matching, auto-deleted after the event.</p></div>
+<div class="step"><div class="num">3</div><h4>AI finds you</h4><p>Face embeddings compared against the indexed gallery, ranked by confidence.</p></div>
+<div class="step"><div class="num">4</div><h4>Download and share</h4><p>Full-resolution downloads, one-tap sharing, booking button included.</p></div>
+</div></section>
+
+<section id="finder"><div class="eyebrow">Live demo</div><h2>Try the selfie finder</h2>
+<p class="sub sans">Upload a selfie to run the matching simulation. Production calls the face-embedding service in the project README.</p>
+<div class="finder">
+<div class="panel sans">
+<div class="drop" id="drop" role="button" tabindex="0"><div id="dropIn"><div class="face">◉</div><b>Tap to upload your selfie</b><p style="color:var(--muted);margin-top:6px;font-size:14px">JPG or PNG, one clear face</p></div></div>
+<input type="file" id="selfie" accept="image/*" hidden>
+<div class="prog" id="prog"><i id="bar"></i></div><div class="status" id="status">Waiting for your selfie.</div>
+<button class="btn gold" id="demo" style="width:100%;margin-top:15px">Run demo match without a photo</button>
+<p style="font-size:12px;color:var(--muted);margin-top:13px;line-height:1.6">Privacy: selfies are used for matching only, never sold, deleted within 7 days of the event.</p>
+</div>
+<div class="panel"><div class="chips sans" id="chips">
+<button class="chip active" data-f="all">All photos</button><button class="chip" data-f="matched">Matched to you</button>
+<button class="chip" data-f="ceremony">Ceremony</button><button class="chip" data-f="reception">Reception</button><button class="chip" data-f="family">Family</button></div>
+<div class="grid" id="grid"></div><p class="sans" id="count" style="margin-top:15px;color:var(--muted);font-size:14px"></p></div>
+</div></section>
+
+<section id="book"><div class="eyebrow">Your celebration</div><h2>Book Aarohi Weddings</h2>
+<p class="sub sans">Give your guests the same instant-photo magic.</p>
+<div class="booking">
+<form class="panel sans" id="form" novalidate><label class="lf-hp" aria-hidden="true">Leave this field empty<input type="text" name="website_url_hp" tabindex="-1" autocomplete="off"></label>
+<label>Your name</label><input id="name" placeholder="Full name" autocomplete="name">
+<label>Phone</label><input id="phone" placeholder="+91 98765 43210" autocomplete="tel">
+<label>Wedding date</label><input id="date" type="date">
+<label>City</label><select id="city"><option>Kolkata</option><option>Delhi</option><option>Mumbai</option><option>Bengaluru</option><option>Jaipur</option><option>Other</option></select>
+<label>About your day</label><textarea id="notes" rows="3" placeholder="Venue, guest count, functions"></textarea>
+<div class="err" id="err"></div><button class="btn" type="submit" style="width:100%">Request a callback</button>
+<div class="ok" id="ok"></div></form>
+<div class="price sans"><h3>Guest Photo Finder</h3><p style="opacity:.92;line-height:1.6">AI photo delivery added to any photography package.</p>
+<div class="amt">₹9,999</div><ul><li>Unlimited guest QR scans</li><li>Up to 15,000 indexed photos</li><li>Branded gallery with booking button</li><li>Same-night highlight delivery</li><li>Selfie auto-delete and consent flow</li></ul>
+<a class="btn gold" href="#finder" style="margin-top:16px">See it in action</a></div>
+</div></section>
+
+<footer class="sans"><div class="logo" style="color:#fff">AAROHI <span>WEDDINGS</span></div>
+<p>Photography, films and AI guest galleries across India.</p><p>hello@aarohi.weddings · +91 98765 43210</p></footer>
+
+<div class="lb" id="lb"><div class="lbc sans"><div class="lbs" id="lbs">✦</div><div class="lbb">
+<h3 id="lbt"></h3><p id="lbp"></p>
+<button class="btn" id="dl">Download full size</button> <button class="btn ghost" id="close">Close</button>
+<div class="status" id="dls" style="margin-top:11px"></div></div></div></div>
+
+<script>
+const photos=[
+{t:'Varmala moment',c:'ceremony',m:98,g:'linear-gradient(160deg,#8e2438,#d98a68)',i:'✿'},
+{t:'Bride entry',c:'ceremony',m:0,g:'linear-gradient(160deg,#6d1f2c,#c9a24b)',i:'♛'},
+{t:'Family portrait',c:'family',m:96,g:'linear-gradient(160deg,#37505c,#8fb3a8)',i:'❦'},
+{t:'First dance',c:'reception',m:94,g:'linear-gradient(160deg,#2e2a55,#8a6bb8)',i:'♪'},
+{t:'Haldi laughter',c:'ceremony',m:91,g:'linear-gradient(160deg,#c98a1b,#f0d48a)',i:'☀'},
+{t:'Reception toast',c:'reception',m:0,g:'linear-gradient(160deg,#173f35,#4f9a7d)',i:'✦'},
+{t:'Siblings together',c:'family',m:89,g:'linear-gradient(160deg,#7a3b5e,#d98ab0)',i:'♥'},
+{t:'Cake cutting',c:'reception',m:87,g:'linear-gradient(160deg,#8c5a2b,#e8c39a)',i:'✧'},
+{t:'Bidaai blessings',c:'family',m:0,g:'linear-gradient(160deg,#4a2c4a,#a87ba8)',i:'☾'}];
+let matched=false,filter='all',current=null;
+const grid=document.getElementById('grid');
+function render(){grid.innerHTML='';let shown=0;
+photos.forEach(p=>{const isM=matched&&p.m>0;
+if(!(filter==='all'||(filter==='matched'&&isM)||filter===p.c))return;shown++;
+const b=document.createElement('button');b.className='photo';b.setAttribute('aria-label',p.t);
+b.innerHTML='<div class="scene" style="background:'+p.g+'">'+p.i+'</div>'+(isM?'<span class="match sans">'+p.m+'% match</span>':'')+'<div class="meta sans"><b>'+p.t+'</b><small>'+p.c+' · Priya and Arjun</small></div>';
+b.onclick=()=>{current=p;document.getElementById('lbs').style.background=p.g;document.getElementById('lbs').textContent=p.i;
+document.getElementById('lbt').textContent=p.t;
+document.getElementById('lbp').textContent=(isM?p.m+'% face match. ':'')+'Full-resolution, print ready, delivered by Aarohi Weddings.';
+document.getElementById('dls').textContent='';document.getElementById('lb').classList.add('open')};
+grid.appendChild(b)});
+document.getElementById('count').textContent=shown+' photos shown'+(matched?' · '+photos.filter(p=>p.m>0).length+' matched to you':' · run a match to see your photos first')}
+render();
+document.getElementById('chips').onclick=e=>{if(!e.target.dataset.f)return;filter=e.target.dataset.f;
+document.querySelectorAll('.chip').forEach(c=>c.classList.toggle('active',c===e.target));render()};
+(function(){const c=document.getElementById('qrc'),x=c.getContext('2d'),n=25,s=c.width/n;let seed=42;
+const rnd=()=>{seed=(seed*1103515245+12345)%2147483648;return seed/2147483648};
+x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.fillStyle='#2b1a1e';
+for(let i=0;i<n;i++)for(let j=0;j<n;j++)if(rnd()>.52)x.fillRect(i*s,j*s,s,s);
+const eye=(a,b)=>{x.fillStyle='#2b1a1e';x.fillRect(a*s,b*s,7*s,7*s);x.fillStyle='#fff';x.fillRect((a+1)*s,(b+1)*s,5*s,5*s);x.fillStyle='#6d1f2c';x.fillRect((a+2)*s,(b+2)*s,3*s,3*s)};
+eye(1,1);eye(n-8,1);eye(1,n-8)})();
+const drop=document.getElementById('drop'),file=document.getElementById('selfie');
+drop.onclick=()=>file.click();drop.onkeydown=e=>{if(e.key==='Enter'||e.key===' ')file.click()};
+file.onchange=()=>{const f=file.files[0];if(!f)return;
+document.getElementById('dropIn').innerHTML='<img src="'+URL.createObjectURL(f)+'" alt="Your selfie" loading="lazy" decoding="async"><p style="margin-top:11px"><b>Selfie received</b></p>';run()};
+document.getElementById('demo').onclick=run;
+function run(){const prog=document.getElementById('prog'),bar=document.getElementById('bar'),st=document.getElementById('status');
+prog.style.display='block';matched=false;render();
+const stages=['Detecting your face','Building face embedding','Searching 10,248 indexed photos','Ranking matches by confidence','Your gallery is ready'];
+let step=0;const tick=()=>{bar.style.width=((step+1)/stages.length*100)+'%';st.textContent=stages[step];step++;
+if(step<stages.length)setTimeout(tick,650);else{matched=true;filter='matched';
+document.querySelectorAll('.chip').forEach(c=>c.classList.toggle('active',c.dataset.f==='matched'));render();
+st.textContent='Done. '+photos.filter(p=>p.m>0).length+' photos feature you. Tap any photo to download.'}};tick()}
+document.getElementById('close').onclick=()=>document.getElementById('lb').classList.remove('open');
+document.getElementById('lb').onclick=e=>{if(e.target.id==='lb')e.target.classList.remove('open')};
+document.getElementById('dl').onclick=()=>{document.getElementById('dls').textContent='Preparing '+current.t+' in full resolution. Check your downloads shortly.'};
+document.getElementById('form').onsubmit=e=>{e.preventDefault();
+const name=document.getElementById('name').value.trim(),phone=document.getElementById('phone').value.replace(/\D/g,''),date=document.getElementById('date').value,err=document.getElementById('err');
+if(name.length<2){err.textContent='Please enter your name.';return}
+if(phone.length<10){err.textContent='Please enter a valid 10 digit phone number.';return}
+if(!date){err.textContent='Please choose your wedding date.';return}
+err.textContent='';const ok=document.getElementById('ok');ok.style.display='block';
+ok.textContent='Thank you, '+name+'. Aarohi Weddings will call you within one working day to plan your '+document.getElementById('city').value+' celebration.';
+e.target.querySelector('button[type=submit]').textContent='Request received'};
+</script>
+<!--MOTION-LAYER-V1-->
+<style id="motion-layer-v1">
+html{scroll-behavior:smooth}html,body{overflow-x:clip!important}
+#m-progress{position:fixed;top:0;left:0;height:3px;width:0;z-index:99999;background:linear-gradient(90deg,#d4af37,#fff2b0,#d4af37);box-shadow:0 0 12px #d4af3788;pointer-events:none}
+.m-reveal{opacity:0;transform:translateY(34px) rotateX(6deg);transform-origin:50% 100%;transition:opacity .85s cubic-bezier(.22,1,.36,1),transform .85s cubic-bezier(.22,1,.36,1);will-change:opacity,transform}
+.m-reveal.m-in{opacity:1;transform:none}
+.m-hero-in{animation:mHero 1.1s cubic-bezier(.22,1,.36,1) both}
+@keyframes mHero{from{opacity:0;transform:translateY(44px);clip-path:inset(0 0 100% 0)}to{opacity:1;transform:none;clip-path:inset(0 0 0 0)}}
+.m-particle{position:absolute;border-radius:50%;background:radial-gradient(circle,#ffe9a8,#d4af3700 70%);pointer-events:none;animation:mFloat linear infinite;z-index:1}
+@keyframes mFloat{0%{transform:translateY(20px);opacity:0}15%{opacity:.9}100%{transform:translateY(-46vh);opacity:0}}
+.m-tilt{transition:transform .35s cubic-bezier(.22,1,.36,1);transform-style:preserve-3d;position:relative}
+.m-tilt::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.22) 48%,transparent 62%);transform:translateX(-120%);transition:transform .8s ease;pointer-events:none;overflow:hidden}
+.m-tilt:hover::after{transform:translateX(120%)}
+a[class*="btn"],button[class*="btn"],a[class*="cta"],button{position:relative;overflow:hidden}
+a[class*="btn"]::before,button[class*="btn"]::before,a[class*="cta"]::before{content:"";position:absolute;top:0;left:-80%;width:50%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);animation:mShine 3.6s ease-in-out infinite;pointer-events:none}
+@keyframes mShine{0%,55%{left:-80%}85%,100%{left:130%}}
+img.m-zoom{transition:transform 1.2s cubic-bezier(.22,1,.36,1)}
+img.m-zoom:hover{transform:scale(1.06)}
+.m-gallery{transition:transform .3s ease-out;will-change:transform}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.m-reveal{opacity:1;transform:none;transition:none}.m-hero-in,.m-particle,a[class*="btn"]::before{animation:none!important}.m-particle{display:none}}
+</style>
+<script id="motion-layer-v1-js">
+(function(){if(window.__motionLayerV1)return;window.__motionLayerV1=1;
+var reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+var bar=document.createElement('div');bar.id='m-progress';document.body.appendChild(bar);
+addEventListener('scroll',function(){var h=document.documentElement;bar.style.width=(h.scrollTop/Math.max(1,h.scrollHeight-innerHeight)*100)+'%';},{passive:true});
+var h1=document.querySelector('h1');if(h1&&!reduced)h1.classList.add('m-hero-in');
+// floating particles in first section/header
+var hero=document.querySelector('section,header,main');if(hero&&!reduced){if(getComputedStyle(hero).position==='static')hero.style.position='relative';for(var i=0;i<22;i++){var p=document.createElement('span');p.className='m-particle';var s=4+Math.random()*10;p.style.cssText='width:'+s+'px;height:'+s+'px;left:'+(Math.random()*96)+'%;bottom:'+(Math.random()*30)+'%;animation-duration:'+(5+Math.random()*7)+'s;animation-delay:'+(-Math.random()*8)+'s';hero.appendChild(p);}}
+// scroll reveal stagger
+var sel='h2,h3,section article,article,.card,[class*="card"],[class*="tile"],figure,li';
+var els=[].slice.call(document.querySelectorAll(sel)).filter(function(e){return e.offsetParent!==null&&e.getBoundingClientRect().height>0;}).slice(0,220);
+if(reduced){els.forEach(function(e){e.classList.add('m-in')});}
+else{els.forEach(function(e,i){e.classList.add('m-reveal');e.style.transitionDelay=((i%6)*70)+'ms';});
+var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('m-in');io.unobserve(x.target);}});},{threshold:.08,rootMargin:'0px 0px -4% 0px'});
+els.forEach(function(e){io.observe(e);});
+setTimeout(function(){els.forEach(function(e){var r=e.getBoundingClientRect();if(r.top<innerHeight)e.classList.add('m-in');});},1600);}
+// parallax hero images + gallery zoom/skew
+var imgs=[].slice.call(document.querySelectorAll('img'));imgs.forEach(function(im){im.classList.add('m-zoom');});
+var heroImgs=imgs.slice(0,3);
+if(!reduced){var tick=false;addEventListener('scroll',function(){if(tick)return;tick=true;requestAnimationFrame(function(){heroImgs.forEach(function(im){var r=im.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight)im.style.translate='0 '+Math.max(-24,Math.min(24,(innerHeight/2-r.top-innerHeight/2)*.04))+'px';});tick=false;});},{passive:true});}
+document.querySelectorAll('[class*="gallery"],[class*="rail"],[class*="track"],[class*="marquee"]').forEach(function(g){g.classList.add('m-gallery');var last=g.scrollLeft||0;g.addEventListener('scroll',function(){var v=(g.scrollLeft-last);last=g.scrollLeft;g.style.transform='skewX('+Math.max(-3,Math.min(3,-v*.06))+'deg)';clearTimeout(g._mt);g._mt=setTimeout(function(){g.style.transform='';},140);},{passive:true});});
+// counters (pure numeric leaf text only)
+document.querySelectorAll('strong,b,span,div,p').forEach(function(e){if(e.children.length)return;var t=(e.textContent||'').trim();var m=t.match(/^([\d,]{1,7})(\+|%|k|K)?$/);if(!m)return;var target=parseInt(m[1].replace(/,/g,''),10);if(!target||target>999999)return;var suffix=m[2]||'';var done=false;var o=new IntersectionObserver(function(en){if(en[0].isIntersecting&&!done){done=true;o.disconnect();if(reduced){e.textContent=t;return;}var st=performance.now();(function step(n){var k=Math.min(1,(n-st)/1400);k=1-Math.pow(1-k,3);e.textContent=Math.round(target*k).toLocaleString('en-IN')+suffix;if(k<1)requestAnimationFrame(step);else e.textContent=t;})(st);}});o.observe(e);});
+// card tilt (pointer only)
+if(!reduced){var tiltEls=document.querySelectorAll('article,.card,[class*="card"],[class*="panel"],[class*="product"],[class*="plan"]');if(!tiltEls.length)tiltEls=document.querySelectorAll('section>div,main>div');tiltEls.forEach(function(c){c.classList.add('m-tilt');c.addEventListener('pointermove',function(ev){var r=c.getBoundingClientRect();var x=(ev.clientX-r.left)/r.width-.5,y=(ev.clientY-r.top)/r.height-.5;c.style.transform='perspective(900px) rotateY('+(x*8)+'deg) rotateX('+(-y*8)+'deg) translateY(-4px)';});c.addEventListener('pointerleave',function(){c.style.transform='';});});}
+// magnetic CTA
+if(!reduced){document.querySelectorAll('a[class*="btn"],a[class*="cta"],button[class*="btn"]').forEach(function(b){b.addEventListener('pointermove',function(ev){var r=b.getBoundingClientRect();b.style.translate=((ev.clientX-r.left-r.width/2)*.18)+'px '+((ev.clientY-r.top-r.height/2)*.28)+'px';});b.addEventListener('pointerleave',function(){b.style.translate='';});});}
+// modal / FAQ morph + marquee
+document.querySelectorAll('details,[class*="faq"],[class*="accordion"]').forEach(function(f){f.classList.add('m-faq');f.addEventListener('click',function(){f.animate([{transform:'scale(.995)'},{transform:'scale(1)'}],{duration:320,easing:'cubic-bezier(.22,1,.36,1)'});});});
+document.querySelectorAll('dialog,[class*="modal"],[class*="dialog"],[class*="lightbox"],[class*="drawer"],[class*="sheet"]').forEach(function(m){m.classList.add('m-modal');new MutationObserver(function(){if(m.open||m.classList.contains('open')||m.classList.contains('active')||getComputedStyle(m).display!=='none')m.animate([{opacity:0,transform:'translateY(26px) scale(.97)'},{opacity:1,transform:'none'}],{duration:420,easing:'cubic-bezier(.22,1,.36,1)'});}).observe(m,{attributes:true,attributeFilter:['open','class','style']});});
+document.querySelectorAll('[class*="marquee"],[class*="ticker"]').forEach(function(m){m.classList.add('m-marquee');if(!reduced&&m.children.length)m.animate([{transform:'translateX(0)'},{transform:'translateX(-2%)'}],{duration:6000,direction:'alternate',iterations:Infinity,easing:'ease-in-out'});});
+
+})();
+</script>
+<!--/MOTION-LAYER-V1-->
+<nav id="lf-legal" aria-label="Legal"><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms &amp; Conditions</a></nav>
+
+<!-- launch-fix-v1 -->
+<style id="launch-fix-style">
+:focus-visible{outline:3px solid #d9b45b;outline-offset:3px}
+#lf-cookie{position:fixed;left:16px;right:16px;bottom:16px;z-index:99999;background:#10251e;color:#f5eedd;border:1px solid #d9b45b;border-radius:16px;padding:16px 18px;font:15px/1.5 system-ui,sans-serif;box-shadow:0 18px 50px rgba(0,0,0,.35);display:none;max-width:680px;margin:auto}
+#lf-cookie a{color:#f0cd78}#lf-cookie button{margin:10px 8px 0 0;padding:10px 18px;border-radius:999px;border:1px solid #d9b45b;cursor:pointer;font-weight:700}
+#lf-cookie .lf-accept{background:#d9b45b;color:#10251e}#lf-cookie .lf-decline{background:transparent;color:#f5eedd}
+#lf-legal{padding:22px 16px;text-align:center;font:14px system-ui,sans-serif}
+#lf-legal a{margin:0 10px}
+.lf-hp{position:absolute!important;left:-9999px!important;width:1px;height:1px;opacity:0}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+<div id="lf-cookie" role="dialog" aria-label="Cookie consent"><strong>Cookies</strong><br>We use essential storage for site preferences. Read our <a href="privacy.html">Privacy Policy</a> and <a href="terms.html">Terms</a>.<br><button type="button" class="lf-accept" id="lf-accept">Accept</button><button type="button" class="lf-decline" id="lf-decline">Decline</button></div>
+<script id="launch-fix-script">
+(function(){
+  // Analytics hook: owner sets a real ID here at deploy time. No ID is invented.
+  window.__ANALYTICS_ID__ = window.__ANALYTICS_ID__ || null;
+  var box=document.getElementById('lf-cookie');
+  try{
+    if(box && !localStorage.getItem('lf-cookie-consent')) box.style.display='block';
+    function set(v){try{localStorage.setItem('lf-cookie-consent',v)}catch(e){} if(box)box.style.display='none';}
+    var a=document.getElementById('lf-accept'), d=document.getElementById('lf-decline');
+    if(a)a.addEventListener('click',function(){set('accepted')});
+    if(d)d.addEventListener('click',function(){set('declined')});
+  }catch(e){ if(box)box.style.display='block'; }
+  document.querySelectorAll('form').forEach(function(f){
+    f.addEventListener('submit',function(ev){
+      var hp=f.querySelector('[name="website_url_hp"]');
+      if(hp && hp.value){ev.preventDefault();return;}
+      var bad=null;
+      f.querySelectorAll('[required]').forEach(function(el){ if(!bad && !String(el.value||'').trim()) bad=el; });
+      var em=f.querySelector('input[type="email"]');
+      if(!bad && em && em.value && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em.value)) bad=em;
+      if(bad){ev.preventDefault();bad.focus();bad.setAttribute('aria-invalid','true');}
+    });
+  });
+})();
+</script>
+
+</body></html>
